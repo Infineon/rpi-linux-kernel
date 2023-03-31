@@ -31,6 +31,11 @@
  * FWAUTH: Firmware authenticator
  * DUMP_OBSS: Firmware has capable to dump obss info to support ACS
  * SAE_EXT: SAE be handled by userspace supplicant
+ * OFFLOADS: Firmware can do the packet processing work offloaded by
+ *     Host Driver, i.e, it can process specifc types of RX packets like
+ *     ARP, ND, etc and send out a suitable response packet from within
+ *     Firmware.
+ * ULP: Firmware supports Ultra Low Power mode of operation.
  */
 #define BRCMF_FEAT_LIST \
 	BRCMF_FEAT_DEF(MBSS) \
@@ -57,7 +62,9 @@
 	BRCMF_FEAT_DEF(DUMP_OBSS) \
 	BRCMF_FEAT_DEF(SAE_EXT) \
 	BRCMF_FEAT_DEF(FBT) \
-	BRCMF_FEAT_DEF(OKC)
+	BRCMF_FEAT_DEF(OKC) \
+	BRCMF_FEAT_DEF(OFFLOADS) \
+	BRCMF_FEAT_DEF(ULP)
 
 /*
  * Quirks:
@@ -132,5 +139,15 @@ bool brcmf_feat_is_quirk_enabled(struct brcmf_if *ifp,
  * @drvr: driver instance.
  */
 bool brcmf_feat_is_sdio_rxf_in_kthread(struct brcmf_pub *drvr);
+
+/**
+ * brcmf_feat_is_offloads_enabled() - Find if offload_prof power profile
+ * is given by user
+ *
+ * @ifp: interface instance.
+ *
+ * Return: true if offloads_prof is set otherwise false.
+ */
+bool brcmf_feat_is_offloads_enabled(struct brcmf_if *ifp);
 
 #endif /* _BRCMF_FEATURE_H */
