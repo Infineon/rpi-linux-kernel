@@ -56,6 +56,7 @@ struct brcmf_mp_device {
 	bool		ignore_probe_fail;
 	bool		trivial_ccode_map;
 	bool		sdio_in_isr;
+	bool		sdio_rxf_in_kthread_enabled;
 	struct brcmfmac_pd_cc *country_codes;
 	const char	*board_type;
 	unsigned char	mac[ETH_ALEN];
