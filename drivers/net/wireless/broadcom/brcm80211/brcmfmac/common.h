@@ -54,6 +54,7 @@ struct brcmf_mp_device {
 	int		default_pm;
 	bool		ignore_probe_fail;
 	bool            sdio_in_isr;
+	bool            sdio_rxf_in_kthread_enabled;
 	struct brcmfmac_pd_cc *country_codes;
 	const char	*board_type;
 	union {

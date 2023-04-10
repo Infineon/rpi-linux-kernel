@@ -332,8 +332,7 @@ bool brcmf_feat_is_quirk_enabled(struct brcmf_if *ifp,
 	return (ifp->drvr->chip_quirks & BIT(quirk));
 }
 
-bool brcmf_feat_sdio_in_isr(struct brcmf_if *ifp)
+bool brcmf_feat_is_sdio_rxf_in_kthread(struct brcmf_pub *drvr)
 {
-	return ifp->drvr->settings->sdio_in_isr;
+	return drvr->settings->sdio_rxf_in_kthread_enabled;
 }
-
