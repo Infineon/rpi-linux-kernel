@@ -7078,7 +7078,6 @@ brcmf_bss_roaming_done(struct brcmf_cfg80211_info *cfg,
 	struct cfg80211_roam_info roam_info = {};
 	u32 freq;
 	s32 err = 0;
-	u8 *buf;
 
 	brcmf_dbg(TRACE, "Enter\n");
 
@@ -7104,8 +7103,6 @@ brcmf_bss_roaming_done(struct brcmf_cfg80211_info *cfg,
 		err = -EINVAL;
 
 done:
-	kfree(buf);
-
 	roam_info.channel = notify_channel;
 	roam_info.bssid = profile->bssid;
 	roam_info.req_ie = conn_info->req_ie;
