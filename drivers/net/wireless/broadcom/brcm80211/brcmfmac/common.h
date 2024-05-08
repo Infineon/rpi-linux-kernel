@@ -47,6 +47,7 @@ extern struct brcmf_mp_global_t brcmf_mp_global;
  * @country_codes: If available, pointer to struct for translating country codes
  * @bus: Bus specific platform data. Only SDIO at the mmoment.
  * @pkt_prio: Support customer dscp to WMM up mapping.
+ * @idle_time_zero: Set idle interval to zero.
  */
 struct brcmf_mp_device {
 	bool		p2p_enable;
@@ -70,6 +71,7 @@ struct brcmf_mp_device {
 		struct brcmfmac_sdio_pd sdio;
 	} bus;
 	bool		pkt_prio;
+	bool		idle_time_zero;
 };
 
 /**
