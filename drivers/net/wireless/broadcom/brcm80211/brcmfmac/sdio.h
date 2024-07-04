@@ -10,11 +10,11 @@
 #include <linux/firmware.h>
 #include "firmware.h"
 
-#if (LINUX_VERSION_CODE <= KERNEL_VERSION(5, 15, 92))
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 11, 0))
+#if (KERNEL_VERSION(5, 15, 92) >= LINUX_VERSION_CODE)
+#if (KERNEL_VERSION(4, 11, 0) <= LINUX_VERSION_CODE)
 #include <uapi/linux/sched/types.h>
 #endif /* kernel 4.11.0 */
-#endif /* kernel 5.15.58 */
+#endif /* kernel 5.15.92 */
 
 #define SDIOD_FBR_SIZE		0x100
 
