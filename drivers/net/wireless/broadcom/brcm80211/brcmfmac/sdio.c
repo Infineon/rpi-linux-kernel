@@ -5257,7 +5257,11 @@ void brcmf_sdio_remove(struct brcmf_sdio *bus)
 		}
 		if (bus->sdiodev->settings)
 			brcmf_release_module_param(bus->sdiodev->settings);
-
+#if IS_BUILTIN(CONFIG_MMC)
+		sdio_claim_host(bus->sdiodev->func1);
+		mmc_hw_reset(bus->sdiodev->func1->card->host);
+		sdio_release_host(bus->sdiodev->func1);
+#endif
 		kfree(bus->rxbuf);
 		kfree(bus->hdrbuf);
 		kfree(bus);
